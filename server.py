@@ -80,7 +80,7 @@ def process_db_request(request):
         conn.row_factory = sqlite3.Row 
         c = conn.cursor()
 
-        # 1. Đăng nhập (ĐÃ SỬA ĐỂ PHÂN QUYỀN)
+        # 1. Đăng nhập
         if action == "LOGIN":
             u_input = payload.get('user')
             p_input = payload.get('pass')
@@ -89,8 +89,8 @@ def process_db_request(request):
                 user_info = USERS_DB[u_input]
                 response = {
                     "status": "success",
-                    "role": user_info["role"],  # Trả về quyền (boss/staff)
-                    "name": user_info["name"]   # Trả về tên hiển thị
+                    "role": user_info["role"],  
+                    "name": user_info["name"]
                 }
             else: 
                 response = {"status": "fail", "message": "Sai tài khoản hoặc mật khẩu"}
